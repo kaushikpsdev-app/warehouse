@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Warehouse Stock</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 30px; 
+            background-color: #f0f2f5; 
+            color: #333; 
+        }
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+        h1 { 
+            color: #1e3a8a; 
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2 { 
+            color: #475569; 
+            margin-top: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .form-group { 
+            display: flex; 
+            gap: 12px; 
+            margin-bottom: 25px; 
+            flex-wrap: wrap; 
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        /* Style for the new drop-down selection menu */
+        select, input { 
+            padding: 12px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 6px; 
+            flex: 1; 
+            min-width: 160px; 
+            font-size: 14px;
+            background-color: white;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        button { 
+            padding: 12px 24px; 
+            background-color: #2563eb; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        button:hover { 
+            background-color: #1d4ed8; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 15px; 
+        }
+        th, td { 
+            padding: 14px; 
+            text-align: left; 
+            border-bottom: 1px solid #e2e8f0; 
+        }
+        th { 
+            background-color: #0f172a; 
+            color: white; 
+            font-weight: 600;
+        }
+        tr:hover { 
+            background-color: #f8fafc; 
+        }
+        .btn-delete { 
+            background-color: #dc2626; 
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-delete:hover { 
+            background-color: #b91c1c; 
+        }
+        .no-stock {
+            text-align: center;
+            color: #94a3b8;
+            padding: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📦 Warehouse Tracker</h1>
+    
+    <div class="form-group">
+        <!-- CHANGED TO DROP-DOWN MENU: Choose from your list -->
+        <select id="itemName">
+            <option value="cheeta(small)">cheeta(small)</option>
+            <option value="cheeta(big)">cheeta(big)</option>
+            <option value="cats(small)">cats(small)</option>
+            <option value="cats(big)">cats(big)</option>
+            <option value="winner">winner</option>
+        </select>
+        
+        <input type="number" id="itemQty" placeholder="Qty" min="1" required>
+        <input type="text" id="itemLocation" placeholder="Aisle / Shelf">
+        <button onclick="addItem()">Add Item</button>
+    </div>
+
+    <h2>Current Active Stock</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Location / Storage</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="stockTableBody">
+            <!-- Items show up here dynamically -->
+        </tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
